@@ -1,0 +1,9 @@
+# Independent single-card jump replay vs exported full replay, on the same Elo field.
+source('R/utils.R'); for(f in list.files('R',full.names=TRUE)) source(f)
+args <- commandArgs(TRUE); out <- args[1]; p <- load_processed(); cfg <- load_config(); j <- jump_config(cfg$jump,gender='M'); bc <- blend_config(cfg$predict$blend)
+ses <- read.csv('outputs/experiments/intraday-131a623a-20261129-023134/intraday_sessions.csv'); ids <- unique(subset(ses,gender=='M' & rule=='html_then_pdf' & session_type=='qualification' & reason=='included')$target)
+# Latest affected development field stresses the single-card history window.
+rows <- lapply(ids,function(id){f<-file.path(out,paste0('field_',id,'.csv'));if(file.exists(f))read.csv(f,fileEncoding='UTF-8')}); rows<-Filter(Negate(is.null),rows); d<-rows[[which.max(sapply(rows,function(x)as.numeric(as.Date(x$date[1]))))]]
+cid<-d$race_id[1]; card<-list(race_id=cid,date=as.Date(d$date[1]),gender='M',hill_type=d$hill_type[1]); cs<-jump_card_state(card,p,j);stopifnot(any(vapply(cs$info$included,function(s)s$type=='qualification',logical(1))))
+par<-jump_params(cs$tab,d$fis_code,card$hill_type); bf<-blend_field(d$s_composite,par$mean,per_gender(bc$a,'M')); diffmax<-function(x,y)max(abs(x-y)); pw<-function(x)pl_win_prob(per_gender(bc$beta_win,'M')*x); ph<-function(x)plogis(per_gender(bc$beta_h2h,'M')*outer(x,x,'-'))
+z<-data.frame(race_id=cid,n=nrow(d),qualification=paste(vapply(cs$info$included,function(s)as.character(s$race_id),''),collapse=';'),jump_mean=diffmax(par$mean,d$jump_mean),elo_z=diffmax(bf$z_prod,d$z_prod),jump_z=diffmax(bf$z_jump,d$z_jump),win=diffmax(pw(bf$s_blend),pw(d$s_blend)),h2h=diffmax(ph(bf$s_blend),ph(d$s_blend)));write.csv(z,file.path(out,'card_parity.csv'),row.names=FALSE); print(z); if(max(z[4:8])>1e-8)stop('single-card parity gate failed: do not fit')

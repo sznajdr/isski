@@ -1,0 +1,2 @@
+# Frozen originals are byte-preserving evidence; do not normalize line endings.
+/outputs/prediction-history/pre-format-v2-20261128/** -text whitespace=cr-at-eol

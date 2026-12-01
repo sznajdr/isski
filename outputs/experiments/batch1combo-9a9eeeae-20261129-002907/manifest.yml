@@ -1,0 +1,150 @@
+run_id: batch1combo-9a9eeeae-20261129-002907
+mode: fit+dev
+created: 2026-11-29 00:29:07 CET
+finished: 2026-11-29 00:30:24 CET
+spec: experiments/batch1_combo.yml
+spec_md5: 9a9eeeae654efbfb7e7929b7c1fdf4ee
+frozen: ~
+frozen_md5: ~
+seasons:
+  fit: 2025
+  dev:
+  - 2020
+  - 2021
+  - 2022
+  - 2026
+  scored:
+  - 2020
+  - 2021
+  - 2022
+  - 2025
+  - 2026
+git_head: f547a89d32d019a498173339e0716026f6f7c1f4
+git_dirty_scoped:
+- ' M R/blend.R'
+- ' M R/fis_fetch.R'
+- ' M R/forecast_paths.R'
+- ' M R/jumpmodel.R'
+- ' M config/name_aliases.csv'
+- ' M config/settings.yml'
+- ?? R/attachments.R
+- ?? R/experiment.R
+- ?? R/or_pdf.R
+- ?? R/pmu_compare.R
+- ?? experiments/
+- ?? scripts/experiment_runner.R
+config_hash: 541011e420
+processed_md5:
+  athletes.rds: d3553641ebc3bed93271fddd87f23906
+  races.rds: 112c983b7762b709fe8466acbb219fd4
+  results.rds: 0add160f5e0ce164a7e677ce15194c25
+code_md5:
+  attachments.R: 5eb8aa3e98b41ce47ae5bcd4dba32770
+  backtest.R: d9f1100910f632429c1db078626bf1bd
+  blend.R: 78016fd0d93b24289a63525479d6a8e7
+  challenger.R: d3fc00d6a9d83c0435f0e950dd7b6c67
+  elo.R: e2ab663655f0a0d3367b653f34c5f61d
+  experiment.R: e27b2391637ef2fd3547ba147998f71e
+  fis_fetch.R: dd547c848dfbb6dfa9fc4c3593e778c2
+  forecast_paths.R: 01ceb09abdedae48dcd324b5c20437cd
+  jumpmodel.R: dd4f72706f4248c2d4df4243e597d84e
+  normalize.R: 635387c45bcd4a14be0af1cd31373fe9
+  or_pdf.R: 102b3b29302acb9988cb3820368cf689
+  output.R: 6e2d8570b321921210dfaeaaa53dc0f8
+  plan.R: cc45d6eb355a33054c3b08407d6bbe24
+  pmu_compare.R: 4109d6ced788f96371dfce19366952e5
+  predict.R: 10586acb4f3d04d2643288eceebd7821
+  ratings.R: 6a5a5f288f06797df46ab521c793b149
+  summary.R: ff4b60a3a54890636abf644518226486
+  utils.R: 8f45dd7a946462ca0661e0eee897efbb
+  weekend.R: 452a01deb4d6beeefd6c281fe0e23e61
+  experiment_runner.R: 34578ca4a7c889e77cc49c1936a6f688
+elo_cache: elo_scores_f664e47f5756.rds
+r_version: R version 4.3.3 (2024-02-29 ucrt)
+platform: x86_64-w64-mingw32
+seeds: jump_sim unused; nulls use spec seeds
+timing_secs:
+  elo: 0.0293322
+  M B0: 10.8596029
+  M E1: 10.7540951
+  M E3b: 9.552474
+  M C13: 9.4962502
+  M C123: 9.5358419
+  W B0: 5.078146
+  W E1: 5.0546761
+  W E3b: 4.8198199
+  W C13: 4.9486442
+  W C123: 4.9340689
+chosen:
+- gender: M
+  id: B0
+  point: []
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: E1
+  point:
+    jump.run_gamma: 0.5
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: E3b
+  point:
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: C13
+  point:
+    jump.run_gamma: 0.5
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: C123
+  point:
+    jump.run_gamma: 0.5
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+    blend.g: 0.05
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: W
+  id: B0
+  point: []
+  beta_win: 3.0
+  beta_h2h: 1.75
+- gender: W
+  id: E1
+  point:
+    jump.run_gamma: 0.5
+  beta_win: 3.0
+  beta_h2h: 1.75
+- gender: W
+  id: E3b
+  point:
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+  beta_win: 3.0
+  beta_h2h: 2.0
+- gender: W
+  id: C13
+  point:
+    jump.run_gamma: 0.5
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+  beta_win: 3.0
+  beta_h2h: 2.0
+- gender: W
+  id: C123
+  point:
+    jump.run_gamma: 0.5
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+    blend.g: 0.05
+  beta_win: 3.0
+  beta_h2h: 2.0
+screen: dev survivor = pooled dev mean d_win < 0 AND d_h2h < 0 vs B0 (point estimates,
+  pre-registered 2026-11-29)

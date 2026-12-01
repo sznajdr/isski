@@ -1,0 +1,50 @@
+card: 2026-12-13_titiseeneustadt_M_WC_race_fis-7811
+mode: blend
+adjusted: no
+startlist: previous
+created: 2026-12-01 18:58:48
+model_as_of: '2026-12-13'
+venue_key: Titisee-Neustadt
+n_field: 50
+n_unrated: 0
+config_hash: '4199652937'
+seed: 20800.0
+blend:
+  a: 0.25
+  beta_win: 2.5
+  beta_h2h: 1.5
+jump:
+  form_gain: 0.35
+  form_halflife_days: 60.0
+  run_gamma: 0.5
+  cat_offset:
+    Continental Cup: 1.6
+schema_version: 2
+event:
+  race_id: '7811'
+  event_id: '63027'
+  title: Titisee-Neustadt - Men's World Cup - Race 2 of 2
+  hill: Large Hill HS142
+  date: '2026-12-13'
+  start: Not listed
+  race_number: 2
+  race_count: 2
+  weekend:
+  - 'Sat 12 Dec time not listed: Qualification (FIS 7809)'
+  - 'Sat 12 Dec time not listed: Race 1 (FIS 7810)'
+  - 'Sun 13 Dec time not listed: Race 2 (FIS 7811)'
+context_basis: Cached schedule at prediction time
+field_source_label: Previous-race ranked finishers (not a confirmed entry list)
+source_race_id: '7803'
+elo_results_through: '2026-11-29'
+jump_results_before: '2026-12-13'
+timestamp_zone: '+0100'
+historical_conversion: no
+jump_intraday:
+  enabled: yes
+  applied: yes
+  target_race_id: '7811'
+  target_start: .na.character
+  target_time_source: none
+  included: []
+  excluded: []

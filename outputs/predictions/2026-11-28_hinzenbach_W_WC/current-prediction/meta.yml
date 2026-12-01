@@ -1,0 +1,37 @@
+card: 2026-11-28_hinzenbach_W_WC
+mode: blend
+adjusted: no
+startlist: fis_qual_entries
+created: 2026-11-28 01:46:59
+model_as_of: '2026-11-28'
+venue_key: Hinzenbach
+n_field: 57
+n_unrated: 0
+config_hash: 86a87efd5e
+seed: 20785.0
+blend:
+  a: 0.5
+  beta_win: 3.0
+  beta_h2h: 1.75
+schema_version: 2
+event:
+  race_id: '7819'
+  event_id: '63029'
+  title: Hinzenbach - Women's World Cup - Race 1 of 2
+  hill: Normal Hill HS90
+  date: '2026-11-28'
+  start: '13:30'
+  race_number: 1
+  race_count: 2
+  weekend:
+  - 'Sat 28 Nov 12:00: Qualification (FIS 7818)'
+  - 'Sat 28 Nov 13:30: Race 1 (FIS 7819)'
+  - 'Sun 29 Nov time not listed: Qualification (FIS 8045)'
+  - 'Sun 29 Nov 10:15: Race 2 (FIS 7820)'
+context_basis: Cached schedule at prediction time
+field_source_label: Qualification entry list (not the confirmed race field)
+source_race_id: '7818'
+elo_results_through: '2026-11-22'
+jump_results_before: '2026-11-28'
+timestamp_zone: '+0100'
+historical_conversion: no

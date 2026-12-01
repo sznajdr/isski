@@ -1,0 +1,19 @@
+# Wisla - Women's World Cup, FIS race 7822. Large Hill HS134.
+# Prepared from the cached FIS calendar (offline). FIS lists no start time; none is assumed.
+# Weekend (derived from the cached schedule): Wisla W World Cup, 2026-12-04..2026-12-05, FIS 7821, 7822, 7823, 8014 (cached order).
+# Race order and qualification links are schedule assumptions, not FIS links.
+# Manual from here on: startlist target, matchups, adjustments, comments.
+date: 2026-12-04
+venue: Wisla
+gender: W
+event: WC
+hill_type: Large
+hill_size: 134
+race_id: 7822
+startlist: fis
+matchups: []
+prepared:
+  at: '2026-11-29 00:48'
+  source: fis-calendar
+  calendar_fetched_at: '2026-11-28 00:26'
+  race_id: 7822

@@ -1,0 +1,16 @@
+"gender","rule","reason","time_source","n"
+"M","html_only","included","html",30
+"W","html_only","included","html",23
+"M","html_then_pdf","included","html",30
+"W","html_then_pdf","included","html",23
+"M","html_only","incomplete","html",1
+"M","html_then_pdf","incomplete","html",1
+"M","html_only","not_before_target","html",1
+"M","html_then_pdf","not_before_target","html",1
+"M","html_only","incomplete","none",1
+"W","html_only","incomplete","none",4
+"M","html_then_pdf","incomplete","none",1
+"W","html_then_pdf","incomplete","none",4
+"W","html_only","no_start_time","none",10
+"W","html_then_pdf","included","pdf",9
+"W","html_then_pdf","not_before_target","pdf",1

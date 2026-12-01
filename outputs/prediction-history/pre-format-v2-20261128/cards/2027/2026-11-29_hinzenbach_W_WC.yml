@@ -1,0 +1,11 @@
+# Race card. startlist: fis = cached FIS start list (isski.R startlists), see docs/RUNBOOK.md.
+date: 2026-11-29
+venue: Hinzenbach
+gender: W
+event: WC
+hill_type: Normal
+hill_size: 90
+startlist: fis
+matchups:
+  - [Nika Prevc, Eirin Maria Kvandal]
+  - [Anna Odine Stroem, Nozomi Maruyama]

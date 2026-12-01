@@ -1,0 +1,9 @@
+# Current research environment, inspected 2026-12-01 on Windows / Python 3.13.17.
+# Existing Python offline suites: 45 passed with these installed versions.
+# This is not a reconstruction of historical experiment environments.
+# A clean install and full research runs remain unverified.
+numpy==2.2.6
+pandas==2.3.2
+scipy==1.16.2
+pytest==9.0.2
+pypdf==7.2.0

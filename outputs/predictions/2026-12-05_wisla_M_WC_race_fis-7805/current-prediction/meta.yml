@@ -1,0 +1,51 @@
+card: 2026-12-05_wisla_M_WC_race_fis-7805
+mode: blend
+adjusted: no
+startlist: previous
+created: 2026-12-01 18:57:31
+model_as_of: '2026-12-05'
+venue_key: Wisla
+n_field: 50
+n_unrated: 0
+config_hash: '4199652937'
+seed: 20792.0
+blend:
+  a: 0.25
+  beta_win: 2.5
+  beta_h2h: 1.5
+jump:
+  form_gain: 0.35
+  form_halflife_days: 60.0
+  run_gamma: 0.5
+  cat_offset:
+    Continental Cup: 1.6
+schema_version: 2
+event:
+  race_id: '7805'
+  event_id: '63026'
+  title: Wisla - Men's World Cup - Race 1 of 2
+  hill: Large Hill HS134
+  date: '2026-12-05'
+  start: Not listed
+  race_number: 1
+  race_count: 2
+  weekend:
+  - 'Fri 04 Dec time not listed: Qualification (FIS 7804)'
+  - 'Sat 05 Dec time not listed: Race 1 (FIS 7805)'
+  - 'Sun 06 Dec time not listed: Qualification (FIS 8015)'
+  - 'Sun 06 Dec time not listed: Race 2 (FIS 7806)'
+context_basis: Cached schedule at prediction time
+field_source_label: Previous-race ranked finishers (not a confirmed entry list)
+source_race_id: '7803'
+elo_results_through: '2026-11-29'
+jump_results_before: '2026-12-05'
+timestamp_zone: '+0100'
+historical_conversion: no
+jump_intraday:
+  enabled: yes
+  applied: yes
+  target_race_id: '7805'
+  target_start: .na.character
+  target_time_source: none
+  included: []
+  excluded: []

@@ -1,0 +1,6 @@
+race_id,document_id,round,bib,issue,detail,raw
+7800,e98bef3d74ac93915a0c86c414f190dc,,41,failed_parse_round2,expected number at '.040.214.014.014.514.0',                 KPSLSK (Klub priatelov skoku na lyziach a severskej kombinacie)13 APR 200990.9112.040.214.014.014.514.0   14.0      42.0        12              2.39    -23.7      58.5       29.
+5229,,,5,no_pdf_jump,html status=DNS,VASSILIEV Dmitriy
+5573,,,47,no_pdf_jump,html status=DSQ,LINDVIK Marius
+5573,,,4,no_pdf_jump,html status=DNS,NAZAROV Mikhail
+7800,,2,41,missing_round2,html has pts2 but no parsed PDF round 2,KAPUSTIKOVA Kira Maria

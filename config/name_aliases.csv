@@ -1,0 +1,5 @@
+# alias,fis_code - extra spellings for race cards (bookmaker names, nicknames).
+# Exact token-set matches against FIS names need no entry (order and case are ignored,
+# umlauts fold: Hoerl == HOERL). Add an alias only when a card fails to resolve.
+alias,fis_code
+Halvor Granerud,6880

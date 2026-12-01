@@ -1,0 +1,37 @@
+card: 2026-11-28_ruka_M_WC
+mode: blend
+adjusted: no
+startlist: fis
+created: 2026-11-28 17:14:22
+model_as_of: '2026-11-28'
+venue_key: Ruka
+n_field: 50
+n_unrated: 0
+config_hash: 86a87efd5e
+seed: 20785.0
+blend:
+  a: 0.25
+  beta_win: 2.5
+  beta_h2h: 1.5
+schema_version: 2
+event:
+  race_id: '7802'
+  event_id: '63025'
+  title: Ruka - Men's World Cup - Race 1 of 2
+  hill: Large Hill HS142
+  date: '2026-11-28'
+  start: '17:30'
+  race_number: 1
+  race_count: 2
+  weekend:
+  - 'Fri 27 Nov 18:15: Qualification (FIS 7801)'
+  - 'Sat 28 Nov 17:30: Race 1 (FIS 7802)'
+  - 'Sun 29 Nov time not listed: Qualification (FIS 8044)'
+  - 'Sun 29 Nov 15:20: Race 2 (FIS 7803)'
+context_basis: Cached schedule at prediction time
+field_source_label: FIS start list for this race
+source_race_id: '7802'
+elo_results_through: '2026-11-27'
+jump_results_before: '2026-11-28'
+timestamp_zone: '+0100'
+historical_conversion: no

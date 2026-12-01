@@ -1,0 +1,13 @@
+stat,value
+rounds,557.0
+mean_sd_total,19.19412794894728
+mean_sd_distance,16.93079217400122
+mean_sd_style,2.7374310799089607
+mean_sd_wind,3.793149591587391
+mean_sd_gate,2.268917872899036
+mean_corr_style_distance,0.7812449887840829
+mean_corr_wind_distance_resid,-0.27030984265721913
+share_distance,0.784793118945864
+share_style,0.019699139396370555
+share_wind,0.04385476318927513
+share_gate,0.029586125024501527

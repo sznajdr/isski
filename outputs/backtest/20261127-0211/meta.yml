@@ -1,0 +1,14 @@
+stamp: 20261127-0211
+config_hash: ef5ab847a1
+fit_season: 2025
+n_races: 242
+best_divisor_coherent: 400.0
+jump_best:
+  M:
+    gender: M
+    form_gain: 0.35
+    form_halflife_days: 60
+  W:
+    gender: W
+    form_gain: 0.2
+    form_halflife_days: 60

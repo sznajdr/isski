@@ -1,0 +1,103 @@
+run_id: batch1combo-9a9eeeae-20261129-003232-look
+mode: confirmation look
+created: 2026-11-29 00:32:32 CET
+finished: 2026-11-29 00:35:01 CET
+spec: experiments/batch1_combo.yml
+spec_md5: 9a9eeeae654efbfb7e7929b7c1fdf4ee
+frozen: experiments/batch1_frozen.yml
+frozen_md5: 657e05c913349f8e590374d91d0416b4
+seasons:
+  fit: 2025
+  dev:
+  - 2020
+  - 2021
+  - 2022
+  - 2026
+  scored:
+  - 2020.0
+  - 2021.0
+  - 2022.0
+  - 2023.0
+  - 2024.0
+  - 2025.0
+  - 2026.0
+git_head: 83578c31aad919a1b0d511f468182c1d9fccffc0
+git_dirty_scoped:
+- ' M R/fis_fetch.R'
+- ' M R/forecast_paths.R'
+- ' M config/name_aliases.csv'
+- ' M config/settings.yml'
+- ?? R/attachments.R
+- ?? R/or_pdf.R
+- ?? R/pmu_compare.R
+config_hash: 541011e420
+processed_md5:
+  athletes.rds: d3553641ebc3bed93271fddd87f23906
+  races.rds: 112c983b7762b709fe8466acbb219fd4
+  results.rds: 0add160f5e0ce164a7e677ce15194c25
+code_md5:
+  attachments.R: 5eb8aa3e98b41ce47ae5bcd4dba32770
+  backtest.R: d9f1100910f632429c1db078626bf1bd
+  blend.R: 78016fd0d93b24289a63525479d6a8e7
+  challenger.R: d3fc00d6a9d83c0435f0e950dd7b6c67
+  elo.R: e2ab663655f0a0d3367b653f34c5f61d
+  experiment.R: e27b2391637ef2fd3547ba147998f71e
+  fis_fetch.R: dd547c848dfbb6dfa9fc4c3593e778c2
+  forecast_paths.R: 01ceb09abdedae48dcd324b5c20437cd
+  jumpmodel.R: dd4f72706f4248c2d4df4243e597d84e
+  normalize.R: 635387c45bcd4a14be0af1cd31373fe9
+  or_pdf.R: 102b3b29302acb9988cb3820368cf689
+  output.R: 6e2d8570b321921210dfaeaaa53dc0f8
+  plan.R: cc45d6eb355a33054c3b08407d6bbe24
+  pmu_compare.R: 4109d6ced788f96371dfce19366952e5
+  predict.R: 10586acb4f3d04d2643288eceebd7821
+  ratings.R: 6a5a5f288f06797df46ab521c793b149
+  summary.R: ff4b60a3a54890636abf644518226486
+  utils.R: 8f45dd7a946462ca0661e0eee897efbb
+  weekend.R: 452a01deb4d6beeefd6c281fe0e23e61
+  experiment_runner.R: 34578ca4a7c889e77cc49c1936a6f688
+elo_cache: elo_scores_7daea0c0c803.rds
+r_version: R version 4.3.3 (2024-02-29 ucrt)
+platform: x86_64-w64-mingw32
+seeds: jump_sim unused; nulls use spec seeds
+timing_secs:
+  elo: 101.332499
+  M B0: 10.26245
+  M E1: 10.178216
+  M E3b: 9.842617
+  M C13: 9.8507211
+  W B0: 5.2465451
+chosen:
+- gender: M
+  id: B0
+  point: []
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: E1
+  point:
+    jump.run_gamma: 0.5
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: E3b
+  point:
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: C13
+  point:
+    jump.run_gamma: 0.5
+    jump.cat_offset.COC: 1.0
+    jump.cat_offset.GP: 0
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: W
+  id: B0
+  point: []
+  beta_win: 3.0
+  beta_h2h: 1.75
+screen: dev survivor = pooled dev mean d_win < 0 AND d_h2h < 0 vs B0 (point estimates,
+  pre-registered 2026-11-29)

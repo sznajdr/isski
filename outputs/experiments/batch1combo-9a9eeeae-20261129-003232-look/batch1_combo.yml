@@ -1,0 +1,28 @@
+# Batch 1 combination step (pre-defined in the agreed plan, 2026-11-29): only M had
+# >= 2 dev survivors from different families (E1 run_form, E3b early_history,
+# E2 disagreement_blend). Parameters are the M fit-chosen values from run
+# batch1-b4cf77ac-20261129-002156, fixed (no new grid). W had no survivors; its rows are
+# computed for completeness only and carry no claim.
+id: batch1combo
+variants:
+  - id: B0
+    family: baseline
+    hypothesis: production Blend
+  - id: E1
+    family: run_form
+    hypothesis: M survivor, fixed at fit choice
+    grid: {jump.run_gamma: [0.5]}
+  - id: E3b
+    family: early_history
+    hypothesis: M survivor, fixed at fit choice
+    grid: {jump.cat_offset.COC: [1.0], jump.cat_offset.GP: [0]}
+  - id: C13
+    family: combo
+    hypothesis: E1 + E3b add incrementally over the best single (E3b)
+    simpler: E3b
+    grid: {jump.run_gamma: [0.5], jump.cat_offset.COC: [1.0], jump.cat_offset.GP: [0]}
+  - id: C123
+    family: combo
+    hypothesis: E2 adds over C13
+    simpler: C13
+    grid: {jump.run_gamma: [0.5], jump.cat_offset.COC: [1.0], jump.cat_offset.GP: [0], blend.g: [0.05]}

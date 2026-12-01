@@ -1,0 +1,54 @@
+# Batch 1 (agreed 2026-11-29): E1-E4 + simpler alternatives + null controls.
+# Each grid is chosen per gender on fit season 2025 (min fit win_ll + h2h_ll,
+# betas refitted per point); dev = 2020-2022 + 2026; 2023/24 sealed.
+# Dev-survivor screen (pre-registered): pooled dev mean paired dwin_ll < 0 AND
+# dh2h_ll < 0 vs B0 (point estimates; SEs reported, not gated).
+id: batch1
+variants:
+  - id: B0
+    family: baseline
+    hypothesis: production Blend, betas refitted on 2025 (must equal config)
+
+  - id: E1
+    family: run_form
+    hypothesis: form overreacts to runs of same-sign residuals (D3)
+    simpler: E1s
+    grid: {jump.run_gamma: [0.5, 0.75]}
+  - id: E1s
+    family: run_form
+    hypothesis: uniformly smaller form step explains E1
+    grid: {jump.form_gain_mult: [0.75]}
+  - id: E1n
+    family: run_form
+    hypothesis: null - E1 gamma on random rows at E1's trigger rate
+    control: {kind: run_random, of: E1, seed: 1}
+
+  - id: E2
+    family: disagreement_blend
+    hypothesis: more Elo-side weight when components disagree (D2)
+    simpler: E2s
+    grid: {blend.g: [0.05, 0.1, 0.2]}
+  - id: E2s
+    family: disagreement_blend
+    hypothesis: a finer constant blend weight explains E2
+    grid:
+      blend.a: {M: [0.2, 0.25, 0.3, 0.35, 0.4], W: [0.4, 0.5, 0.6]}
+  - id: E2n
+    family: disagreement_blend
+    hypothesis: null - E2 g with |d| permuted within field
+    control: {kind: perm_disagreement, of: E2, seed: 1}
+
+  - id: E3a
+    family: early_history
+    hypothesis: stronger mu prior fixes early-history over-expectation (D5)
+    grid: {jump.skill_n0: [15, 25]}
+  - id: E3b
+    family: early_history
+    hypothesis: COC/GP within-round z is inflated vs WC fields (measured +0.68/+1.06 COC)
+    simpler: E3a
+    grid: {jump.cat_offset.COC: [0.4, 0.7, 1.0], jump.cat_offset.GP: [0, 0.35]}
+
+  - id: E4
+    family: missed_final
+    hypothesis: regular finalist missing a final carries a residual beyond jump quality (D3, W)
+    grid: {jump.mf_delta: [-0.15, -0.3, -0.45]}

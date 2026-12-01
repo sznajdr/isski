@@ -1,0 +1,17 @@
+# Follow-up agreed 2026-11-29: pick the M Continental Cup offset on the 2025 fit
+# only (grid extends past the 1.0 edge chosen in batch1), with E1 gamma 0.5 fixed.
+# Adoption rule (user): default = fit choice unless dev is worse than C13 (offset 1.0).
+id: batch1cocgrid
+variants:
+  - id: B0
+    family: baseline
+    hypothesis: production Blend
+  - id: C13
+    family: combo
+    hypothesis: tested combo (offset 1.0)
+    grid: {jump.run_gamma: [0.5], jump.cat_offset.COC: [1.0], jump.cat_offset.GP: [0]}
+  - id: C13g
+    family: combo
+    hypothesis: fit-chosen offset in {1.0, 1.3, 1.6}
+    simpler: C13
+    grid: {jump.run_gamma: [0.5], jump.cat_offset.COC: [1.0, 1.3, 1.6], jump.cat_offset.GP: [0]}

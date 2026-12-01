@@ -1,0 +1,32 @@
+# Race card template. Prefer `isski.R prepare --weekend <date> --write`: it creates the
+# missing cards from the cached calendar. Manual copy: use the path the planbook prints.
+# Date/venue/gender/series + race or qualification + FIS id identify the competition.
+# Season code = year the season ends (2026-27 -> 2027).
+date: 2026-12-05            # race day (local)
+venue: Wisla                # any spelling; normalised via config/venues.csv
+gender: M                   # M | W
+event: WC                   # WC | QUA (qualification) | CHAMP (WSC/OWG/SFWC) | GP | COC
+hill_type: Large            # Normal | Large | Flying
+hill_size: 134              # informational; ratings use hill_type
+# race_id: 7801             # optional FIS race id (calendar command shows it)
+# Start list: "fis" (default) = cached FIS start list of this race (`isski.R startlists`),
+# else the same-weekend qualification (top 50 M / 40 W, or its entry list), else
+# "previous". Alternatives: "previous" (field of the latest same-gender WC race) or a
+# list of FIS codes and/or names. Unknown or ambiguous names stop the run.
+startlist: fis
+# startlist:
+#   - 7091          # FIS code
+#   - Ryoyu Kobayashi
+matchups:                   # optional head-to-head pairs [Player1, Player2]
+  - [Domen Prevc, Ryoyu Kobayashi]
+# Optional manual adjustments, per athlete. Every key maps to a model component;
+# unknown keys stop the run. Logged to outputs/adjustments.csv; predict writes an
+# extra <mode>_adj output and settle scores it separately.
+# adjustments:
+#   - athlete: Domen Prevc    # name or FIS code
+#     skill: +0.4             # jump model: mu shift (within-round z units)
+#     form: +0.3              # jump model: form shift (decays with form half-life)
+#     volatility: 1.25        # jump model: sigma multiplier (consistency risk)
+#     hill: {flying: +0.2}    # jump model: hill-class offset
+#     elo: +100               # coherent/legacy score bump; blend's Elo-based component too
+#     note: why, in one line

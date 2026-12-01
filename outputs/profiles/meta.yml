@@ -1,0 +1,59 @@
+built_at: 2026-12-01 17:50:29
+as_of: '2026-11-28'
+window_seasons: 3
+window_start: '2024-07-01'
+corpus: World Cup Official-Results PDFs only
+thresholds:
+  min_sessions: 10
+  min_seasons: 2
+  max_se: 0.25
+  min_round_rows: 5
+  min_round_coverage: 0.6
+  min_split_n: 5
+counts:
+  components: 36700
+  races: 555
+  athletes: 499
+  rating_rows: 1883
+  derived_rows: 269
+  hill_rows: 119
+  sufficient: 1147
+inputs:
+  jumps_validated.csv: 554642132920c6fae46ed08a0d0d34e3
+  races.rds: 0f165aeca3797ed305c671b9c175bb75
+  results.rds: 28b82f89cc2f19ac192779eaa211e732
+  judges_validated.csv: be49b47b25cc70f703b4cde882bf2cdb
+exclusions:
+  validation_class: 0
+  identity: 0
+  arithmetic_html: 0
+  status: 40
+  round_or_id: 0
+  missing_points: 0
+  race_meta: 0
+  round_gate: 54
+qual_unlinked: 121
+geometry:
+  rows: 28
+  covered: 24
+  total: 43
+  missing:
+  - Lillehammer/Normal
+  - Nizhny Tagil/Large
+  - Premanon/Normal
+  - Rasnov/Normal
+  - Hinzenbach/Normal
+  - Oberstdorf/Flying
+  - Trondheim/Large
+  - Nizhny Tagil/Normal
+  - Chaikovsky/Normal
+  - Chaikovsky/Large
+  - Klingenthal/Large
+  - Predazzo/Normal
+  - Kulm/Flying
+  - Ramsau/Normal
+  - Oberhof/Normal
+  - Hinterzarten/Large
+  - Trondheim/Normal
+  - Planica/Normal
+  - Zhangjiakou/Normal

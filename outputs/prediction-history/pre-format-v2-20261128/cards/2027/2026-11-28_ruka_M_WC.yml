@@ -1,0 +1,17 @@
+# Race card. Copy this file per race; see docs/RUNBOOK.md.
+# startlist: "previous" copies the ranked field of the latest men's WC race
+# (Lillehammer 2026-11-22) until the real start list is out; then replace with
+# FIS codes or names from the FIS start list PDF.
+date: 2026-11-28
+venue: Ruka
+gender: M
+event: WC            # WC | QUA | CHAMP | GP | COC
+hill_type: Large
+hill_size: 142
+# race_id: optional, settle finds it by date/venue/gender otherwise
+startlist: fis        # cached FIS start list; falls back to qualification, then previous (RUNBOOK)
+matchups:
+  - [Domen Prevc, Ryoyu Kobayashi]
+  - [Kristoffer Eriksen Sundal, Jan Hoerl]
+  - [Stephan Embacher, Daniel Tschofenig]
+  - [Philipp Raimund, Andreas Wellinger]

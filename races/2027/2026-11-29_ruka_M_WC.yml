@@ -1,0 +1,25 @@
+# Ruka men's World Cup, race 2 of 2. Sunday qualification: 8044 (time not listed).
+# startlist: fis selects the best cached source; the summary states which one.
+race_id: 7803
+date: 2026-11-29
+venue: Ruka
+gender: M
+event: WC            # WC | QUA | CHAMP | GP | COC
+hill_type: Large
+hill_size: 142
+startlist: fis
+matchups:
+  - [Marius Lindvik, Isak Andreas Langmo]
+  - [Marius Lindvik, Ren Nikaido]
+  - [Raffael Zimmermann, Kacper Tomasiak]
+  - [Ren Nikaido, Daniel Tschofenig]
+  - [Ren Nikaido, Kristoffer Eriksen Sundal]
+  - [Sandro Hauswirth, Maximilian Ortner]
+  - [Tate Frantz, Pawel Wasek]
+  - [Valentin Foubert, Remo Imhof]
+  - [Daniel Tschofenig, Jan Hoerl]
+  - [Domen Prevc, Anze Lanisek]
+  - [Domen Prevc, Ryoyu Kobayashi]
+  - [Gregor Deschwanden, Kacper Tomasiak]
+  - [Isak Andreas Langmo, Sandro Hauswirth]
+  - [Kristoffer Eriksen Sundal, Maximilian Ortner]

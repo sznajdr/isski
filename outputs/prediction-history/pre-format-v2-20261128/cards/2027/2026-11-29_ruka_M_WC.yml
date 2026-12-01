@@ -1,0 +1,13 @@
+# Race card. startlist: fis = cached FIS start list (isski.R startlists), see docs/RUNBOOK.md.
+date: 2026-11-29
+venue: Ruka
+gender: M
+event: WC            # WC | QUA | CHAMP | GP | COC
+hill_type: Large
+hill_size: 142
+startlist: fis
+matchups:
+  - [Domen Prevc, Ryoyu Kobayashi]
+  - [Kristoffer Eriksen Sundal, Jan Hoerl]
+  - [Stephan Embacher, Daniel Tschofenig]
+  - [Philipp Raimund, Andreas Wellinger]

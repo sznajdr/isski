@@ -1,0 +1,13 @@
+layout_variant,era,gender,hill_type,session_type,attempted_docs,unsupported_docs,jump_rows,validated,unresolved_identity,failed_arithmetic,failed_html
+comp_new,2022-2027,M,Large,competition,1,0,81,81,0,0,0
+comp_new,2022-2027,W,Flying,competition,1,0,26,26,0,0,0
+comp_new,2022-2027,W,Large,competition,1,0,69,69,0,0,0
+comp_old,2019-2021,M,Flying,competition,1,0,70,70,0,0,0
+comp_old,2019-2021,M,Large,competition,1,0,79,79,0,0,0
+comp_old,2019-2021,M,Normal,competition,1,0,78,78,0,0,0
+comp_old,2019-2021,W,Large,competition,1,0,70,70,0,0,0
+comp_old,2019-2021,W,Normal,competition,1,0,69,69,0,0,0
+comp_old,2022-2027,M,Flying,competition,1,0,70,70,0,0,0
+comp_old,2022-2027,M,Normal,competition,1,0,77,77,0,0,0
+comp_old,2022-2027,W,Flying,competition,1,0,34,34,0,0,0
+qual,2019-2021,M,Large,qualification,1,0,68,68,0,0,0

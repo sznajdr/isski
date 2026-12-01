@@ -1,0 +1,14 @@
+card: 2026-11-28_hinzenbach_W_WC
+mode: blend
+adjusted: no
+created: 2026-11-27 14:36:58
+model_as_of: '2026-11-28'
+venue_key: Hinzenbach
+n_field: 40
+n_unrated: 0
+config_hash: 86a87efd5e
+seed: 20785.0
+blend:
+  a: 0.5
+  beta_win: 3.0
+  beta_h2h: 1.75

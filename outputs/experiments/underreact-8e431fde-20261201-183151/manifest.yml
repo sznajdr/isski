@@ -1,0 +1,89 @@
+run_id: underreact-8e431fde-20261201-183151
+mode: fit+dev
+created: 2026-12-01 18:31:51 CET
+finished: 2026-12-01 18:33:08 CET
+spec: experiments/underreact.yml
+spec_md5: 8e431fde2ea7c807dee25060c3216c1f
+frozen: ~
+frozen_md5: ~
+seasons:
+  fit: 2025
+  dev:
+  - 2020
+  - 2021
+  - 2022
+  - 2026
+  scored:
+  - 2020
+  - 2021
+  - 2022
+  - 2025
+  - 2026
+git_head: bc1ef1497c3d1308bea2e35775a60591a25e704b
+git_dirty_scoped:
+- ' M R/jumpmodel.R'
+- ?? experiments/underreact.yml
+config_hash: d21f16330c
+processed_md5:
+  athletes.rds: 71d77d33a62faf1f0671820dee9e0ff6
+  jump_components.rds: 312819af1f7864d98d8f20ee0e9b2643
+  races.rds: 0f165aeca3797ed305c671b9c175bb75
+  results.rds: 28b82f89cc2f19ac192779eaa211e732
+code_md5:
+  attachments.R: fea744980486d36cc1b0b27810c31425
+  backtest.R: 3c29af2065821a850da09af75adbd1a7
+  blend.R: c4811cbb9e4d333cf03745d2f2fbcf8f
+  challenger.R: d3fc00d6a9d83c0435f0e950dd7b6c67
+  elo.R: e2ab663655f0a0d3367b653f34c5f61d
+  experiment.R: 7d9d4f56c4dc63f76b99dd528b6d0aae
+  fis_fetch.R: dd547c848dfbb6dfa9fc4c3593e778c2
+  forecast_paths.R: bc59624753124f9a1184c1cc9b670bd7
+  jumpmodel.R: ad66ed7537682843d9a110acba0d196b
+  normalize.R: 635387c45bcd4a14be0af1cd31373fe9
+  or_pdf.R: 102b3b29302acb9988cb3820368cf689
+  output.R: c5031ed79b344890d2555146b4ed910b
+  plan.R: f91921d70bdb06a4cbf69b82f7cb3b90
+  pmu_compare.R: 4109d6ced788f96371dfce19366952e5
+  predict.R: 44c378b5bb0ea8e1a2980855f764a13c
+  prepare.R: 1fde7a4384612d1e91a6d87ffacbf8a9
+  profiles.R: 971155ce70e1c52f7e39c7e164ec06b4
+  ratings.R: 6a5a5f288f06797df46ab521c793b149
+  summary.R: 3347843b37a4e95fbd278ee34dbb3e02
+  utils.R: 8f45dd7a946462ca0661e0eee897efbb
+  weekend.R: 9a38b45914ef5eb491b19e92e056b5eb
+  experiment_runner.R: 3c0809d35202a8d6ab3be86b6951fb98
+elo_cache: elo_scores_e729eeab1a3c.rds
+r_version: R version 4.3.3 (2024-02-29 ucrt)
+platform: x86_64-w64-mingw32
+seeds: jump_sim unused; nulls use spec seeds
+timing_secs:
+  elo: 52.9228299
+  M B0: 7.2443559
+  M U5: 7.040839
+  W B0: 3.4172781
+  W U5: 3.4804301
+chosen:
+- gender: M
+  id: B0
+  point: []
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: M
+  id: U5
+  point:
+    jump.skill_n0: 5
+  beta_win: 2.5
+  beta_h2h: 1.5
+- gender: W
+  id: B0
+  point: []
+  beta_win: 3.0
+  beta_h2h: 1.75
+- gender: W
+  id: U5
+  point:
+    jump.skill_n0: 5
+  beta_win: 3.0
+  beta_h2h: 1.75
+screen: dev survivor = pooled dev mean d_win < 0 AND d_h2h < 0 vs B0 (point estimates,
+  pre-registered 2026-11-29)

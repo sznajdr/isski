@@ -1,0 +1,16 @@
+card: 2026-11-28_ruka_M_WC
+mode: jump
+adjusted: no
+created: 2026-11-26 12:54:36
+model_as_of: '2026-11-28'
+venue_key: Ruka
+n_field: 50
+n_unrated: 0
+config_hash: adcf44d3a9
+seed: 20785.0
+jump:
+  nu: 4
+  form_gain: 0.35
+  form_halflife_days: 30
+  round2_dispersion: 0.77
+  n_sims: 20000

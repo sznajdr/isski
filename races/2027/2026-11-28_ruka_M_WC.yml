@@ -1,0 +1,26 @@
+# Ruka men's World Cup, race 1 of 2, Large Hill HS142.
+# Fri 27 Nov: qualification 7801. Sat 28 Nov: race 7802. Sun: race 7803.
+# startlist: fis selects cached entries, then qualification, then previous-race finishers.
+# The summary records the actual field source; see docs/RUNBOOK.md.
+date: 2026-11-28
+venue: Ruka
+gender: M
+event: WC            # WC | QUA | CHAMP | GP | COC
+hill_type: Large
+hill_size: 142
+race_id: 7802       # FIS competition identity; race 1 of this weekend
+startlist: fis        # cached FIS start list; falls back to qualification, then previous (RUNBOOK)
+matchups:
+  - [Anze Lanisek, Kacper Tomasiak]
+  - [Daniel Tschofenig, Isak Andreas Langmo]
+  - [Daniel Tschofenig, Ren Nikaido]
+  - [Kacper Tomasiak, Gregor Deschwanden]
+  - [Kacper Tomasiak, Philipp Raimund]
+  - [Kristoffer Eriksen Sundal, Jan Hoerl]
+  - [Marius Lindvik, Kristoffer Eriksen Sundal]
+  - [Marius Lindvik, Stephan Embacher]
+  - [Pawel Wasek, Vladimir Zografski]
+  - [Ren Nikaido, Isak Andreas Langmo]
+  - [Ryoyu Kobayashi, Stefan Kraft]
+  - [Stephan Embacher, Kristoffer Eriksen Sundal]
+  

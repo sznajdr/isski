@@ -1,0 +1,52 @@
+# pattern (regex on lower-case ASCII place, punctuation removed) -> canonical venue
+# First match wins. Places not matched fall back to their first word, title-cased.
+pattern,venue
+^garmisch,Garmisch-Partenkirchen
+^titisee,Titisee-Neustadt
+^iron mountain,Iron Mountain
+^lake placid|^mt van hoevenberg,Lake Placid
+^kulm|^tauplitz|bad mitterndorf,Kulm
+^ljubno,Ljubno
+^sapporo,Sapporo
+^val di fiemme|^predazzo,Predazzo
+^zhangjiakou,Zhangjiakou
+^szczyrk,Szczyrk
+^frenst,Frenstat
+^kranj,Kranj
+^kuopio,Kuopio
+^whistler,Whistler
+^chaikovsk,Chaikovsky
+^rastb,Rastbuechl
+^eisenerz,Eisenerz
+^jested|^liberec,Liberec
+^lausanne|les tuffes|^premanon,Premanon
+^ramsau,Ramsau
+^nizhny,Nizhny Tagil
+^klingenthal,Klingenthal
+^hinzenbach,Hinzenbach
+^oberstdorf,Oberstdorf
+^bischofshofen,Bischofshofen
+^innsbruck,Innsbruck
+^engelberg,Engelberg
+^willingen,Willingen
+^planica,Planica
+^vikersund,Vikersund
+^lillehammer,Lillehammer
+^ruka|^kuusamo,Ruka
+^wisla,Wisla
+^zakopane,Zakopane
+^lahti,Lahti
+^oslo|holmenkollen,Oslo
+^trondheim,Trondheim
+^falun,Falun
+^zao,Zao
+^villach,Villach
+^hinterzarten,Hinterzarten
+^courchevel,Courchevel
+^einsiedeln,Einsiedeln
+^rasnov,Rasnov
+^stams,Stams
+^beijing,Beijing
+^cortina,Predazzo
+^chaux,Chaux-Neuve
+^milano,Predazzo

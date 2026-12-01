@@ -1,0 +1,93 @@
+# venue,hill_type,hill_size — needed because FIS dropped "HSxxx" from discipline labels
+# in 2026-27 and race pages carry no hill size. Seeded from archived 2019-2025 FIS
+# labels (latest HS per venue/hill). Add new venues as `build` warns about them.
+venue,hill_type,hill_size
+Beijing,Normal,106
+Beijing,Large,140
+Bischofshofen,Large,142
+Brotterode,Large,117
+Courchevel,Large,132
+Einsiedeln,Large,117
+Eisenerz,Normal,109
+Engelberg,Large,140
+Falun,Normal,100
+Garmisch-Partenkirchen,Large,142
+Hakuba,Large,131
+Hinterzarten,Normal,109
+Hinzenbach,Normal,90
+Innsbruck,Large,128
+Iron Mountain,Large,133
+Kandersteg,Normal,106
+Klingenthal,Large,140
+Kranj,Normal,109
+Kulm,Flying,235
+Lahti,Normal,100
+Lahti,Large,130
+Lake Placid,Normal,100
+Lake Placid,Large,128
+Lillehammer,Normal,98
+Lillehammer,Large,140
+Liberec,Normal,100
+Ljubno,Normal,94
+Nizhny Tagil,Normal,97
+Nizhny Tagil,Large,134
+Notodden,Normal,98
+Oberhof,Normal,100
+Oberstdorf,Normal,106
+Oberstdorf,Large,137
+Oberstdorf,Flying,235
+Oberwiesenthal,Normal,105
+Oslo,Normal,106
+Oslo,Large,134
+Otepaa,Normal,97
+Planica,Normal,102
+Planica,Large,138
+Planica,Flying,240
+Predazzo,Normal,106
+Predazzo,Large,143
+Rasnov,Normal,97
+Rena,Large,139
+Ruka,Large,142
+Sapporo,Normal,100
+Sapporo,Large,137
+Seefeld,Normal,109
+Stams,Large,115
+Szczyrk,Normal,104
+Titisee-Neustadt,Large,142
+Trondheim,Normal,102
+Trondheim,Large,138
+Villach,Normal,98
+Vikersund,Large,117
+Vikersund,Flying,240
+Willingen,Large,147
+Wisla,Large,134
+Zakopane,Normal,105
+Zakopane,Large,140
+Zao,Normal,102
+Zhangjiakou,Normal,106
+Zhangjiakou,Large,140
+Chaux-Neuve,Large,118
+Hinterzarten,Large,111
+Stams,Normal,115
+Klingenthal,Normal,140
+Falun,Large,134
+Brotterode,Normal,117
+# Backfill additions 2026-11-27 (seasons 2019-2022). Every value sourced (hill
+# certificate / FIS label / Wikipedia) and cross-checked against measured max
+# distances in the cached pages. "MISLABEL" = FIS labeled the competition with
+# the wrong hill type; hill_size records the hill actually jumped.
+Premanon,Normal,90 # Les Tuffes certificate HS90; measured max 91.5
+Chaikovsky,Normal,102 # FIS results page HS102; measured max 99.5
+Chaikovsky,Large,140 # FIS HS140; measured max 146.5
+Seefeld,Large,139 # Olympia HS139; measured max 133.5
+Frenstat,Normal,105 # Areal Horecky HS105; measured max 107.0
+Hinzenbach,Large,90 # MISLABEL: 2018-09-29 GP qual "Large" but normal hill (max 91.5)
+Bischofshofen,Normal,142 # MISLABEL: 2019-01-12 COC "Normal" but large hill (max 137)
+Iron Mountain,Normal,133 # MISLABEL: 2019 COC "Normal" but Pine Mountain (max 139)
+Schuchinsk,Normal,99 # FIS HS99; measured max 99.5
+Schuchinsk,Large,140 # FIS HS140; measured max 136.5
+Rena,Normal,109 # Rena Bakken certificate HS109; measured max 105
+Ramsau,Normal,98 # W90 HS98; measured max 94
+Kuopio,Large,127 # Puijo HS127; measured max 129.5
+Park,Normal,100 # Utah Olympic Park K90/HS100; measured max 85 (calm spring COC)
+Whistler,Normal,106 # K95/HS106; measured max 105.5

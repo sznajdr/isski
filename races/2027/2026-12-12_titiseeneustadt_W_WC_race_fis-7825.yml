@@ -1,0 +1,19 @@
+# Titisee-Neustadt - Women's World Cup, FIS race 7825. Large Hill HS142.
+# Prepared from the cached FIS calendar (offline). FIS lists no start time; none is assumed.
+# Weekend (derived from the cached schedule): Titisee-Neustadt W World Cup, 2026-12-12..2026-12-13, FIS 7824, 7825, 7826 (cached order).
+# Race order and qualification links are schedule assumptions, not FIS links.
+# Manual from here on: startlist target, matchups, adjustments, comments.
+date: 2026-12-12
+venue: Titisee-Neustadt
+gender: W
+event: WC
+hill_type: Large
+hill_size: 142
+race_id: 7825
+startlist: fis
+matchups: []
+prepared:
+  at: '2026-12-01 13:15'
+  source: fis-calendar
+  calendar_fetched_at: '2026-12-01 13:13'
+  race_id: 7825

@@ -1,0 +1,50 @@
+# COC offset in the level (2026-12-01): production-based, one paired variant.
+#
+# Motivation (measured on the Wisla card): LANGMO Isak Andreas's production mu is
+# -0.15, but replaying the same window on World Cup + qualification jumps only
+# gives +0.02. The difference is 34 Continental Cup jumps (2024-07..2026-02)
+# discounted by -1.6 and remembered forever, because mu has no forgetting. He is
+# 2nd at Ruka and 3rd at Lillehammer; the profile layer's WC-only class (+0.12)
+# agrees with the WC-only replay.
+#
+# PROTOCOL NOTE: this runner's B0 is the pre-batch-1 reference model
+# (outputs/backtest/20261127-1431), not today's config: jcfg0 is built with
+# run_gamma 1, no cat_offset and no intraday, and each variant adds mechanisms
+# back. So a change to today's model has to be expressed as
+# "production mechanisms + the change", and judged against the variant that
+# carries the production mechanisms alone. Both are here:
+#
+#   P    production today: M run_gamma 0.5, COC offset 1.6, intraday; W intraday
+#   OM0  P with the COC discount removed from the mu (and hill) step; the jump
+#        still counts in n_mu, so only the destination of the discount changes
+#
+# Exposure (measured): 36% of men's dev athlete-race rows have >=20% COC share in
+# their 3-season window (29% at >=30%), 156 athletes.
+#
+# Fit 2025, dev 2020-2022 + 2026, betas refitted per point, 2023/24 sealed.
+# Decision: OM0 must beat P on the paired dev deltas (`vs_simpler`) on BOTH
+# win_ll and h2h_ll; its absolute dev deltas vs B0 are reported for context.
+id: coc_mu
+variants:
+  - id: B0
+    family: baseline
+    hypothesis: pre-batch-1 reference Blend, betas refitted on 2025 (must equal config)
+
+  - id: P
+    family: production_today
+    hypothesis: the batch-1 mechanisms as they stand in config/settings.yml today
+    grid:
+      jump.run_gamma: {M: [0.5], W: [1]}
+      jump.cat_offset.COC: {M: [1.6], W: [0]}
+      jump.intraday_cutoff: {M: [true], W: [true]}
+
+  - id: OM0
+    family: offset_scope
+    hypothesis: the COC discount belongs in the transient form, not in the
+      permanent level; a weak-series block should not set an athlete's mu
+    simpler: P
+    grid:
+      jump.run_gamma: {M: [0.5], W: [1]}
+      jump.cat_offset.COC: {M: [1.6], W: [0]}
+      jump.intraday_cutoff: {M: [true], W: [true]}
+      jump.offset_mu_weight: [0]

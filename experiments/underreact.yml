@@ -1,0 +1,39 @@
+# Under-reaction gate (2026-12-01): ONE pre-registered variant.
+#
+# Fixed after the diagnostics in outputs/experiments/underreact-01 (scripts/pdfdiag/
+# underreaction.py) and the dense jump-level score (scripts/jump_dense_score.R), both
+# run before this file was written. The rules that produced this spec:
+#
+#   Q1 concentration  M inconclusive (j1 +0.059, j2 +0.015, j3 +0.046, Wald p 0.31)
+#                     W fresh-concentrated (j1 +0.155, j2/j3 ~ 0, Wald p 1e-8)
+#   Q2 experience     both genders: the gap shrinks with the model's cumulative
+#                     jump count (interaction -0.115 M / -0.117 W per 10 jumps)
+#   Q3 staleness      M null; W +0.117 at gaps > 14 days, which CONTRADICTS Q1's
+#                     freshness reading -> the decay lever is dropped, not tested
+#   Q1 also rules out a global form_gain change (W says the gap is not uniform).
+#
+#   dense score (fit season 2025 selection, dev judgement; WC+Qualification rows):
+#     M  N7 d -0.00171 (t -1.48), N5 -0.00144 (t -0.28)  -> neither clears the
+#        fit-season t bar, so NO men's candidate is selected
+#     W  N7 -0.00320 (t -5.70), N5 -0.00590 (t -5.54)    -> N5 selected (lowest
+#        d_jump); dev -0.00812 (t -8.28), better in 4/4 dev seasons
+#     G125/G150 are worse in both genders and on every split: rejected
+#
+# So the gate tests exactly one change, skill_n0 10 -> 5. The men's arm runs
+# beside it (same variant) because the runner scores both genders; it is reported
+# as a secondary number, not as a selected candidate.
+#
+# Fit on 2025, dev = 2020-2022 + 2026, betas refitted per point. 2023/24 stay
+# sealed (no --look). Adoption needs pooled dev paired dwin_ll < 0 AND dh2h_ll < 0
+# on the point estimates, the same rule as every other gate in docs/MODEL_LOG.md.
+id: underreact
+variants:
+  - id: B0
+    family: baseline
+    hypothesis: production Blend, betas refitted on 2025 (must equal config)
+
+  - id: U5
+    family: mu_prior
+    hypothesis: the mu prior is too slow; a faster mu (skill_n0 5) closes the
+      measured under-reaction and wins the dense one-step-ahead score
+    grid: {jump.skill_n0: [5]}

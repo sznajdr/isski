@@ -1,0 +1,33 @@
+"gender","season","win_ll","win_brier","h2h_ll","h2h_acc","top3_brier","top10_brier","races","model","note","final_brier","held_out"
+"M",2025,3.853,0.9786,0.6931,0.5,0.0599,0.1672,29,"uniform","1/n baseline",NA,FALSE
+"W",2025,3.6204,0.9729,0.6931,0.5,0.0745,0.1957,24,"uniform","1/n baseline",NA,FALSE
+"M",2026,3.862,0.9788,0.6931,0.5,0.0595,0.1665,29,"uniform","1/n baseline",NA,TRUE
+"W",2026,3.6343,0.9729,0.6931,0.5,0.0742,0.1932,32,"uniform","1/n baseline",NA,TRUE
+"M",2025,2.5844,1.0297,0.4956,0.7596,0.0459,0.1142,29,"legacy_v2","race D=250, h2h D=1000 (as used Jan 2026)",NA,FALSE
+"W",2025,1.6821,0.6429,0.4419,0.8049,0.0559,0.0978,24,"legacy_v2","race D=250, h2h D=1000 (as used Jan 2026)",NA,FALSE
+"M",2026,2.4852,0.9025,0.5289,0.7363,0.0549,0.1422,29,"legacy_v2","race D=250, h2h D=1000 (as used Jan 2026)",NA,TRUE
+"W",2026,1.9775,0.7452,0.4481,0.7856,0.0409,0.104,32,"legacy_v2","race D=250, h2h D=1000 (as used Jan 2026)",NA,TRUE
+"M",2025,2.2972,0.9,0.6373,0.7596,0.043,0.1048,29,"coherent","pred_rating, D=400 fitted on 2025",NA,FALSE
+"W",2025,1.7629,0.6923,0.4471,0.8049,0.0529,0.0926,24,"coherent","pred_rating, D=400 fitted on 2025",NA,FALSE
+"M",2026,2.2429,0.8439,0.7018,0.7363,0.0492,0.1288,29,"coherent","pred_rating, D=400 fitted on 2025",NA,TRUE
+"W",2026,1.701,0.6708,0.4939,0.7856,0.0411,0.0964,32,"coherent","pred_rating, D=400 fitted on 2025",NA,TRUE
+"M",2025,2.4616,0.8993,0.5065,0.7805,0.0455,0.0992,29,"elo_race_only","raw race Elo, D=250",NA,FALSE
+"W",2025,1.7152,0.6786,0.3816,0.8281,0.0519,0.0906,24,"elo_race_only","raw race Elo, D=250",NA,FALSE
+"M",2026,2.0895,0.7996,0.5603,0.7555,0.0462,0.1199,29,"elo_race_only","raw race Elo, D=250",NA,TRUE
+"W",2026,1.8194,0.6947,0.4372,0.8067,0.0427,0.0988,32,"elo_race_only","raw race Elo, D=250",NA,TRUE
+"M",2025,2.4817,0.9101,0.4886,0.7795,0.0463,0.0988,29,"composite","v2 composite_rating, D=300",NA,FALSE
+"W",2025,1.6379,0.6485,0.3767,0.8278,0.0526,0.0905,24,"composite","v2 composite_rating, D=300",NA,FALSE
+"M",2026,2.0877,0.7891,0.5388,0.7556,0.0459,0.1189,29,"composite","v2 composite_rating, D=300",NA,TRUE
+"W",2026,1.8481,0.723,0.4284,0.8053,0.0425,0.098,32,"composite","v2 composite_rating, D=300",NA,TRUE
+"M",2025,2.4753,0.8938,0.4659,0.7795,0.0457,0.0981,29,"production","config predict.coherent (score M=composite W=pred_rating)",NA,FALSE
+"W",2025,1.6789,0.6516,0.4186,0.8049,0.0544,0.0954,24,"production","config predict.coherent (score M=composite W=pred_rating)",NA,FALSE
+"M",2026,2.1128,0.7901,0.4999,0.7556,0.0452,0.1163,29,"production","config predict.coherent (score M=composite W=pred_rating)",NA,TRUE
+"W",2026,1.8076,0.7051,0.443,0.7856,0.0406,0.1007,32,"production","config predict.coherent (score M=composite W=pred_rating)",NA,TRUE
+"M",2025,2.5998,0.917,0.5883,0.7516,0.0489,0.1146,29,"challenger_rf_xgb","RF+XGB rank, beta=0.30",NA,FALSE
+"W",2025,2.3733,0.8998,0.4288,0.8118,0.0597,0.0914,24,"challenger_rf_xgb","RF+XGB rank, beta=0.30",NA,FALSE
+"M",2026,2.7816,0.9416,0.6807,0.7313,0.0556,0.1323,29,"challenger_rf_xgb","RF+XGB rank, beta=0.30",NA,TRUE
+"W",2026,1.9851,0.8063,0.4741,0.7913,0.048,0.0961,32,"challenger_rf_xgb","RF+XGB rank, beta=0.30",NA,TRUE
+"M",2025,2.2106,0.8328,0.4772,0.7708,0.0424,0.0993,29,"jump_model","t-EWMA jump model, form_gain=0.35, halflife=60d, nu=4, r2d=0.77, fitted on 2025",0.1678,FALSE
+"M",2026,2.327,0.8158,0.5043,0.7561,0.0427,0.1139,29,"jump_model","t-EWMA jump model, form_gain=0.35, halflife=60d, nu=4, r2d=0.77, fitted on 2025",0.1784,TRUE
+"W",2025,1.5605,0.6259,0.4035,0.8152,0.0473,0.091,24,"jump_model","t-EWMA jump model, form_gain=0.35, halflife=14d, nu=4, r2d=0.77, fitted on 2025",0.1766,FALSE
+"W",2026,1.6406,0.6595,0.4244,0.8088,0.0453,0.0918,32,"jump_model","t-EWMA jump model, form_gain=0.35, halflife=14d, nu=4, r2d=0.77, fitted on 2025",0.1955,TRUE

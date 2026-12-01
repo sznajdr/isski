@@ -1,0 +1,13 @@
+# Hinzenbach women's World Cup, race 2 of 2. Sunday qualification: 8045 (time not listed).
+# startlist: fis selects the best cached source; the summary states which one.
+race_id: 7820
+date: 2026-11-29
+venue: Hinzenbach
+gender: W
+event: WC
+hill_type: Normal
+hill_size: 90
+startlist: fis
+matchups:
+  - [Nika Prevc, Eirin Maria Kvandal]
+  - [Anna Odine Stroem, Nozomi Maruyama]

@@ -1,0 +1,43 @@
+# R / RStudio
+.Rproj.user/
+.RData
+.Rhistory
+.Ruserdata
+*.Rcheck/
+
+# renv (lockfile is tracked)
+renv/library/
+renv/staging/
+renv/local/
+renv/cellar/
+renv/python/
+
+# Local data, models, archive (rebuildable or legacy)
+archive/
+data/
+models/
+
+# Scratch
+scratch/
+*.tmp
+
+# Python caches
+__pycache__/
+.pytest_cache/
+
+# Full PDF extraction: large, regenerable with scripts/or_pdf_full.R (see outputs/pdf_full/NOTES.md)
+outputs/pdf_full/jumps*.csv
+outputs/pdf_full/judges*.csv
+outputs/pdf_full/diagnostics.csv
+# Derived analysis tables: regenerable in seconds with scripts/pdfdiag/build.py
+# from the tracked per-race fields, so the raw 12 MB frame stays out of git.
+outputs/experiments/*/frame.csv
+
+# PDF profile layer: rebuildable tables and per-card evidence
+outputs/profiles/splits.csv
+outputs/predictions/*/profiles/evidence.csv
+
+# Dense per-jump score table: large; excluded from git.
+# Reproduction needs the original processed inputs, code, config, and candidate set.
+# Tracked aggregates cannot reconstruct per-jump rows. Preserve study inputs.
+outputs/experiments/*/dense_jumps.csv

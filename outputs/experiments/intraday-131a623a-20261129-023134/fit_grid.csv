@@ -1,0 +1,9 @@
+"gender","variant","params","beta_win","beta_h2h","fit_win_ll","fit_h2h_ll","fit_total","trigger_rate"
+"M","B0","",2.5,1.5,2.13411457088871,0.462098132010829,2.59621270289954,NA
+"M","P","jump.run_gamma=0.5;jump.cat_offset.COC=1.6",2.5,1.5,2.10952516705498,0.449487414862749,2.55901258191772,0.308413653919761
+"M","I","jump.run_gamma=0.5;jump.cat_offset.COC=1.6;jump.intraday_cutoff=1",2.5,1.5,2.07255931680673,0.433457379163841,2.50601669597058,0.308013500817704
+"M","Ih","jump.run_gamma=0.5;jump.cat_offset.COC=1.6;jump.intraday_cutoff=1;jump.intraday_pdf_times=0",2.5,1.5,2.07255931680673,0.433457379163841,2.50601669597058,0.308013500817704
+"W","B0","",3,1.75,1.53425614794593,0.388271074782053,1.92252722272798,NA
+"W","P","jump.run_gamma=1;jump.cat_offset.COC=0",3,1.75,1.53425614794593,0.388271074782053,1.92252722272798,NA
+"W","I","jump.run_gamma=1;jump.cat_offset.COC=0;jump.intraday_cutoff=1",3.5,2,1.51869722694644,0.376627335269514,1.89532456221596,NA
+"W","Ih","jump.run_gamma=1;jump.cat_offset.COC=0;jump.intraday_cutoff=1;jump.intraday_pdf_times=0",3.5,2,1.51878508976025,0.377556563340873,1.89634165310112,NA

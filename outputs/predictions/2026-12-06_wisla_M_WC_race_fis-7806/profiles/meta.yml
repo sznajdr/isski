@@ -1,0 +1,21 @@
+profile: yes
+hill_class: large
+corpus: World Cup PDFs only
+card: 2026-12-06_wisla_M_WC_race_fis-7806
+as_of: '2026-12-06'
+window_start: '2024-07-01'
+components_built_at: 2026-12-01 17:19:08
+n_sessions: 5534
+n_field: 50
+n_sufficient: 47
+intraday:
+  enabled: yes
+  applied: yes
+  target_race_id: '7806'
+  target_start: .na.character
+  target_time_source: none
+  included: []
+  excluded:
+  - race_id: '8015'
+    type: qualification
+    reason: incomplete

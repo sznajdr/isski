@@ -1,0 +1,26 @@
+# Titisee-Neustadt - Men's World Cup, FIS race 7811. Large Hill HS142.
+# Prepared from the cached FIS calendar (offline). FIS lists no start time; none is assumed.
+# Weekend (derived from the cached schedule): Titisee-Neustadt M World Cup, 2026-12-12..2026-12-13, FIS 7809, 7810, 7811 (cached order).
+# Race order and qualification links are schedule assumptions, not FIS links.
+# Manual from here on: startlist target, matchups, adjustments, comments.
+date: 2026-12-13
+venue: Titisee-Neustadt
+gender: M
+event: WC
+hill_type: Large
+hill_size: 142
+race_id: 7811
+startlist: fis
+matchups: []
+prepared:
+  at: '2026-12-01 13:15'
+  source: fis-calendar
+  calendar_fetched_at: '2026-12-01 13:13'
+  race_id: 7811
+
+# Manual profile-based adjustments (test 2026-12-01). Langmo: level persistence,
+# half the measured gap; the reading is in profiles/profiles.md and the audit log.
+adjustments:
+  - athlete: LANGMO Isak Andreas
+    skill: +0.15
+    note: "level persistence: WC-only mu +0.02 vs production -0.17 (34 old COC jumps offset -1.6, mu has no forgetting); recent WC median +1.06 over 15 jumps; 2nd Ruka, 3rd Lillehammer; half the measured gap"

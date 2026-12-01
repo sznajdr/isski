@@ -1,0 +1,26 @@
+# Intraday cutoff (agreed 2026-11-29, docs/NEXT_SESSION_INTRADAY_CUTOFF.md).
+# P  = current production: M run_gamma 0.5 + COC offset 1.6; W neutral (1 / 0).
+# I  = P + same-day qualifications that started before the race (HTML time, PDF fallback).
+# Ih = I with HTML times only (train/serve sensitivity: live has no PDF before the race).
+# Betas refitted on 2025 per variant; dev = 2020-2022 + 2026; 2023/24 not scored.
+id: intraday
+variants:
+  - id: B0
+    family: baseline
+    hypothesis: gate reference (batch-1 mechanisms off)
+  - id: P
+    family: production
+    hypothesis: current production config
+    grid: {jump.run_gamma: {M: [0.5], W: [1]}, jump.cat_offset.COC: {M: [1.6], W: [0]}}
+  - id: I
+    family: intraday
+    hypothesis: same-day qualification jumps improve the race state over P
+    simpler: P
+    grid: {jump.run_gamma: {M: [0.5], W: [1]}, jump.cat_offset.COC: {M: [1.6], W: [0]},
+           jump.intraday_cutoff: [true]}
+  - id: Ih
+    family: intraday
+    hypothesis: HTML-only times give the same answer as with the PDF fallback
+    simpler: I
+    grid: {jump.run_gamma: {M: [0.5], W: [1]}, jump.cat_offset.COC: {M: [1.6], W: [0]},
+           jump.intraday_cutoff: [true], jump.intraday_pdf_times: [false]}

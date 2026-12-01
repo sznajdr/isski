@@ -1,0 +1,14 @@
+card: 2026-11-28_ruka_M_WC
+mode: blend
+adjusted: no
+created: 2026-11-27 14:36:37
+model_as_of: '2026-11-28'
+venue_key: Ruka
+n_field: 50
+n_unrated: 0
+config_hash: 86a87efd5e
+seed: 20785.0
+blend:
+  a: 0.25
+  beta_win: 2.5
+  beta_h2h: 1.5

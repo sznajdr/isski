@@ -1,0 +1,150 @@
+# isski configuration. Elo engine defaults reproduce legacy Elo v2; prediction
+# defaults use Blend, not legacy V4. Change a model default only after the
+# held-out winner and H2H log-loss gate, with a docs/MODEL_LOG.md entry.
+
+data:
+  # FIS season code = year the season ends (2026-27 -> 2027).
+  # 2019-2022 backfilled 2026-11-27; they only feed the backtest (the Elo/jump
+  # rating windows are 3 seasons from the prediction date).
+  seasons: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]
+  # Event-level categories to crawl. Qualification races live inside these events.
+  event_categories: [WC, WSC, SFWC, OWG, GP, COC]
+  genders: [M, W]
+
+fetch:
+  delay_seconds: 1.5      # pause between FIS requests
+  max_retries: 3
+  timeout_seconds: 60
+  refresh_hours: 12       # re-query current-season calendar after this many hours
+
+elo:
+  # Rolling rating window: results from July 1 of (S - lookback_seasons) for a
+  # prediction in season S. v2 in Jan 2026 (S=2026) used 2023-10-01 on = 3 seasons.
+  lookback_seasons: 3
+  # Which series feed the ratings (race category labels, see R/normalize.R).
+  categories: ["World Cup", "Qualification", "World Championships",
+               "FIS Ski-Flying World Championships", "Olympic Winter Games",
+               "Grand Prix", "Continental Cup"]
+  # NOTE: v2 rated only 50 hand-picked men; isski rates every athlete in the data
+  # (see docs/MODEL.md "Scope change"). The legacy fixture test still proves the
+  # engine itself is identical.
+  initial_rating: 1500
+  base_k: 32
+  divisor: 400
+  qual_k_mult: 2
+  streak: {enabled: true, window: 3, min_wins: 2, mult: 1.5}
+  form_window: 10
+  recent_window: 5
+  update_mode: sequential   # sequential (v2) | simultaneous
+  qual_in_overall: true     # v2: qualification rounds move the overall Elo
+  h2h_include_qual: true    # v2: H2H records include qualification rounds
+
+# PMU SQLite DB for `isski.R compare-pmu`. Override with the ISSKI_PMU_DB
+# environment variable or `--db <path>`.
+pmu:
+  db_path: data/external/pmu_odds.db
+
+predict:
+  # Production default since 2026-11-27: `blend` for both genders (MODEL_LOG
+  # 2026-11-27): z(coherent score) + z(jump mean), fit on 2025, judged on
+  # 2020-2022 + 2026 (189 races). W clearly better on both log-losses
+  # (-0.189 +/- 0.067 / -0.020 +/- 0.004); M better on both but within noise
+  # (-0.037 +/- 0.097 / -0.003 +/- 0.005). --mode overrides per card.
+  default_mode: blend
+  rank_pivot: 15
+  recent_n: 5
+  form_scale: 6.67
+  venue_scale: 5.0
+  venue_min_races: 2
+  clutch_scale: 250
+  clutch_mult: {championship: 1.5, wc: 1.0, other: 0.5}
+  weights_race: {hill_elo: 0.30, elo_race: 0.20, recent_form: 5, wc_clutch: 0.87, venue_bonus: 1.5, consistency: 0.67}
+  weights_qual: {elo_qual: 0.35, elo_overall: 0.5, recent_form: 3.5, qual_form: 1, venue_bonus: 1.5, consistency: 0.25}
+  legacy:
+    race_divisor: 250
+    h2h_divisor: 1000
+    n_sims: 50000
+  coherent:
+    # Fitted on season 2025 WC races, checked on 2026 (docs/MODEL_LOG.md 2026-11-24).
+    # score: pred_rating (V4 blend) | composite (v2 composite_rating) | elo_race
+    score: {M: composite, W: pred_rating}
+    divisor_win: {M: 350, W: 300}    # outright markets (win/top-k)
+    divisor_h2h: {M: 500, W: 600}    # head-to-head
+    n_sims: 20000
+  blend:
+    # z(coherent score) + z(jump mean) per field, PL link with split betas.
+    # Fitted on 2025 (a by total of both markets, betas per market), judged on
+    # held-out 2020-2022 + 2026 (MODEL_LOG 2026-11-27).
+    a: {M: 0.25, W: 0.5}
+    beta_win: {M: 2.5, W: 3}
+    beta_h2h: {M: 1.5, W: 1.75}
+
+backtest:
+  # 2019 backfilled but deliberately NOT evaluated: cold-start burn-in (ratings
+  # have no pre-2019 history). Fit on 2025, judge on 2020-2022 + 2026.
+  seasons: [2020, 2021, 2022, 2025, 2026]
+  fit_season: 2025          # divisor fitted here, evaluated on the rest
+  genders: [M, W]
+  min_field: 20
+
+jump:
+  # Jump-level model (R/jumpmodel.R). Form params are per gender and equal the
+  # combos the backtest fit on season 2025 and judged held-out (MODEL_LOG
+  # 2026-11-27) so cards price with exactly the judged model.
+  lookback_seasons: 3
+  categories: ["World Cup", "Qualification", "World Championships",
+               "FIS Ski-Flying World Championships", "Olympic Winter Games",
+               "Grand Prix", "Continental Cup"]
+  nu: 4                      # Student-t noise dof (within-round z kurtosis measured ~4.5)
+  form_gain: {M: 0.35, W: 0.2}      # per-jump form step (sigma units), backtest-fitted
+  form_halflife_days: {M: 60, W: 60} # form half-life in calendar days, backtest-fitted
+  skill_n0: 10
+  hill_n0: 8
+  sigma_gain: 0.05
+  sigma_clip: 3              # Huber clip: one crash cannot blow up sigma
+  sigma_n0: 12
+  round2_dispersion: 0.77    # MAD(r2)/MAD(r1), measured median 2026-11-26
+  cut_size: 30
+  min_round_jumpers: 5
+  n_sims: 20000
+  # Men only since 2026-11-29 (MODEL_LOG 2026-11-29, experiments batch 1):
+  # run-conditioned form (form step x0.5 on the 3rd same-sign residual) and a
+  # Continental Cup z offset (COC within-round z is inflated vs WC fields).
+  # Fitted on 2025, both dev log-losses better; women measured worse -> off.
+  run_gamma: {M: 0.5, W: 1}
+  cat_offset:
+    M: {"Continental Cup": 1.6}
+  # Intraday cutoff (code default off = date-only state). On: same-day sessions
+  # of these types at the card's venue that started strictly before the card
+  # race (FIS calendar time, else OR PDF start time; unknown -> excluded) and
+  # have complete results enter the jump state. On for both genders since
+  # 2026-11-29 (MODEL_LOG 2026-11-29 intraday): M passed the gate; W adopted
+  # with the current betas kept (3/1.75), a post-hoc decision, labelled so.
+  intraday_cutoff: {M: true, W: true}
+  intraday_sessions: [qualification]
+  intraday_pdf_times: true
+  # Grid fitted on backtest.fit_season (win log-loss), judged on the held-out season.
+  fit_grid:
+    form_gain: [0.2, 0.35, 0.5]
+    form_halflife_days: [14, 30, 60]
+
+profiles:
+  # Descriptive PDF knowledge layer (R/profiles.R). It never feeds pricing:
+  # prices are computed before the sheet is written. See docs/PROFILES.md.
+  # Built on demand: `isski.R profiles --build`. WC-only corpus.
+  window_seasons: 3
+  n0_class: 8
+  n0_form: 1
+  n0_hill: 6
+  form_halflife_days: 60
+  nu: 4
+  min_sessions: 10
+  min_seasons: 2
+  max_se: 0.25
+  min_round_rows: 5
+  min_round_coverage: 0.60
+  min_split_n: 5
+  n0_r2: 4
+  era_bands: [[2019, 2022], [2023, 2024], [2025, 2027]]
+  month_bands: [[11, 12], [1, 2], [3, 4]]
+  sheet_in_predict: true

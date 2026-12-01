@@ -1,0 +1,9 @@
+# Frozen candidate set for the single 2023/24 look (agreed 2026-11-29 after the dev
+# results of batch1-b4cf77ac-20261129-002156 and batch1combo-9a9eeeae-20261129-002907).
+# Params AND betas fixed at the fit-season (2025) choices; nothing is refitted.
+# 2023/24 were previously viewed in diagnostics (2026-11-28): a pass is
+# "consistent", not confirmation. W: no dev survivors, nothing frozen.
+variants:
+  - {gender: M, id: E1, point: {jump.run_gamma: 0.5}, beta_win: 2.5, beta_h2h: 1.5}
+  - {gender: M, id: E3b, point: {jump.cat_offset.COC: 1.0, jump.cat_offset.GP: 0}, beta_win: 2.5, beta_h2h: 1.5}
+  - {gender: M, id: C13, point: {jump.run_gamma: 0.5, jump.cat_offset.COC: 1.0, jump.cat_offset.GP: 0}, beta_win: 2.5, beta_h2h: 1.5}
